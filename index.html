@@ -148,13 +148,13 @@
     <!-- Full-Screen Unified 3D ASCII Canvas -->
     <canvas id="sceneCanvas"></canvas>
 
-    <!-- ================= FLOATING MUSIC TOGGLE BUTTON (All 3 Pages) ================= -->
-    <button id="btnMusicToggle" title="เปิด/ปิดเพลงคริสต์มาสเบาๆ" class="fixed top-4 right-4 sm:top-5 sm:right-6 z-50 glass-nav px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-amber-100 hover:bg-white/15 border border-amber-300/30 flex items-center gap-1.5 shadow-xl transition active:scale-95 cursor-pointer">
+    <!-- ================= FLOATING MUSIC TOGGLE BUTTON (Top-Left) ================= -->
+    <button id="btnMusicToggle" title="เปิด/ปิดเพลงคริสต์มาสเบาๆ" class="fixed top-4 left-4 sm:top-5 sm:left-6 z-50 glass-nav px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-amber-100 hover:bg-white/15 border border-amber-300/30 flex items-center gap-1.5 shadow-xl transition active:scale-95 cursor-pointer">
         <span id="musicIcon">🔇</span>
         <span id="musicLabel">เปิดเพลง</span>
     </button>
 
-    <!-- ================= PAGE 1: WELCOME OVERLAY (1/3) ================= -->
+    <!-- ================= PAGE 1: WELCOME OVERLAY (1/4) ================= -->
     <section id="pageWelcome" class="fade-transition fixed inset-0 z-20 flex items-center justify-center p-5 bg-gradient-to-b from-[#050814]/35 via-[#050814]/25 to-[#050814]/60">
         <div class="glass-panel relative w-full max-w-sm rounded-3xl p-7 sm:p-8 text-center border border-amber-300/25">
             <!-- Edit Button -->
@@ -169,12 +169,12 @@
 
             <p class="text-amber-300/90 text-xs tracking-widest uppercase mb-1 font-medium">Merry Christmas & Special Day</p>
             <h1 class="text-2xl sm:text-3xl font-semibold text-white tracking-wide mb-2">
-                มีของขวัญพิเศษมาให้แฟนน...
+                มีของขวัญพิเศษมาให้เธอ...
             </h1>
             <p id="welcomeRecipient" class="text-amber-200 font-medium text-base mb-3">ถึง คนพิเศษของฉัน ✨</p>
             <p class="text-slate-300/90 text-sm font-light leading-relaxed mb-7">
-                ของขวัญเล็กๆน้าาา<br>
-                ลองกดเปิดดูทีละหน้าได้เลยน้า❤️
+                ของขวัญเล็กๆ ที่ทำด้วยตัวอักษรและหัวใจ<br>
+                ลองกดเปิดดูทีละหน้าได้เลยนะคนดี ❤️
             </p>
 
             <!-- ONLY ONE Primary CTA: Open Gift (Page 2) -->
@@ -184,8 +184,9 @@
         </div>
     </section>
 
-    <!-- ================= PAGE 2: 3D CHRISTMAS TREE HUD (2/3) ================= -->
+    <!-- ================= PAGE 2: 3D CHRISTMAS TREE HUD (2/4) ================= -->
     <section id="hudTree" class="fade-transition hidden-view fixed inset-0 z-20 pointer-events-none flex flex-col justify-end p-4 sm:p-6 pb-12 sm:pb-14">
+        <!-- Bottom Hint, Controls (Original Layout) & Sequential Navigation Row -->
         <div class="flex flex-col items-center gap-2.5">
             <div class="text-[11px] sm:text-xs text-slate-200/80 bg-slate-950/45 px-3.5 py-1 rounded-full backdrop-blur-sm border border-white/10">
                 ลาก/ปัดเพื่อหมุน 360° · ซูมได้ · แตะหน้าจอเพื่อส่งหัวใจ ✨
@@ -213,10 +214,10 @@
         </div>
     </section>
 
-    <!-- ================= PAGE 3: 3D ROSE BOUQUET HUD & BLESSING CARD (3/3) ================= -->
+    <!-- ================= PAGE 3: 3D ROSE BOUQUET HUD & BLESSING CARD (3/4) ================= -->
     <section id="hudRose" class="fade-transition hidden-view fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-4 sm:p-6 pb-12 sm:pb-14">
-        <!-- Top-left floating blessing card (non-obstructing) -->
-        <div class="flex flex-col items-start gap-2 max-w-xs sm:max-w-sm mt-1">
+        <!-- Top-left floating blessing card (below Music Toggle) -->
+        <div class="mt-12 sm:mt-14 flex flex-col items-start gap-2.5 max-w-xs sm:max-w-sm">
             <div id="roseWishCard" class="pointer-events-auto fade-transition glass-panel rounded-2xl p-4 sm:p-5 border border-rose-300/35 shadow-2xl shadow-rose-950/50 relative">
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                     <div class="flex items-center gap-1.5 text-rose-200 text-xs sm:text-sm font-semibold">
@@ -242,7 +243,7 @@
             </button>
         </div>
 
-        <!-- Bottom controls & sequential buttons -->
+        <!-- Bottom hint, controls (Original Layout) & sequential buttons -->
         <div class="flex flex-col items-center gap-2.5">
             <div class="text-[11px] sm:text-xs text-rose-100/85 bg-[#1a0820]/55 px-3.5 py-1 rounded-full backdrop-blur-sm border border-rose-300/15">
                 ลาก/ปัดเพื่อหมุน 360° · ซูมได้ · แตะหน้าจอเพื่อส่งกลีบกุหลาบ 🌹
@@ -335,6 +336,13 @@
         </div>
     </footer>
 
+    <!-- ================= CLOUD SYNC TOAST / STATUS ================= -->
+    <div id="syncBadge" class="fixed top-4 right-4 sm:top-5 sm:right-6 z-50 glass-nav px-3 py-1.5 rounded-full text-[10px] sm:text-xs text-slate-300 flex items-center gap-1.5 shadow-lg">
+        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="syncText">กำลังเชื่อมต่อ...</span>
+        <button id="btnManualSync" title="รีเฟรชรูปล่าสุด" class="ml-1 text-slate-300 hover:text-white transition active:scale-90 cursor-pointer">🔄</button>
+    </div>
+
     <!-- ================= LOVE NOTE / LETTER MODAL ================= -->
     <div id="letterModal" class="fade-transition hidden-view fixed inset-0 z-40 flex items-center justify-center p-5 bg-slate-950/65 backdrop-blur-sm">
         <div class="glass-panel relative w-full max-w-md rounded-3xl p-7 sm:p-8 text-center border border-rose-300/30">
@@ -387,8 +395,27 @@
         </div>
     </div>
 
-    <script>
-        (function () {
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Cloud setup
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+
+        const syncDot = document.getElementById('syncDot');
+        const syncText = document.getElementById('syncText');
+        const btnManualSync = document.getElementById('btnManualSync');
+        const setSyncStatus = (colorCls, text) => {
+            if (syncDot) syncDot.className = `w-2 h-2 rounded-full ${colorCls}`;
+            if (syncText) syncText.textContent = text;
+        };
+
+        (async function () {
             const canvas = document.getElementById('sceneCanvas');
             const ctx = canvas.getContext('2d');
 
@@ -842,45 +869,84 @@
             document.getElementById('btnGalleryToRose').addEventListener('click', () => switchPage('rose'));
             document.getElementById('btnGalleryRestart').addEventListener('click', () => switchPage('welcome'));
 
-            // ================= PAGE 4: PHOTO GALLERY LOGIC (localStorage) =================
-            const GALLERY_KEY = 'romantic_gift_photos_v1';
+            // ================= PAGE 4: PHOTO GALLERY LOGIC (Cloud Sync) =================
             const DEFAULT_PHOTOS = [
                 {
-                    id: 'sample-1',
-                    src: 'https://placehold.co/400x400/be123c/ffffff?text=Memory+1',
-                    caption: 'วันแรกที่เจอกัน ✨'
+                    id: 'photo-1',
+                    src: 'IMG_3212.jpg',
+                    caption: 'ขนมหน้ายิ้มของสองเรา 😋',
+                    createdAt: 1
                 },
                 {
-                    id: 'sample-2',
-                    src: 'https://placehold.co/400x400/15803d/ffffff?text=Memory+2',
-                    caption: 'คริสต์มาสด้วยกัน 🎄'
+                    id: 'photo-2',
+                    src: '51F563DA-A096-4595-86C0-FA0B4DD2B7FA.jpg',
+                    caption: 'คู่แว่นสุดน่ารัก 👓❤️',
+                    createdAt: 2
                 },
                 {
-                    id: 'sample-3',
-                    src: 'https://placehold.co/400x400/7e22ce/ffffff?text=Memory+3',
-                    caption: 'รอยยิ้มที่ชอบที่สุด 😊'
+                    id: 'photo-3',
+                    src: 'IMG_5572.jpg',
+                    caption: 'ลูบหัวหน่อย + น้องแมว 🐱',
+                    createdAt: 3
                 },
                 {
-                    id: 'sample-4',
-                    src: 'https://placehold.co/400x400/db2777/ffffff?text=Memory+4',
-                    caption: 'รักเธอนะ ❤️'
+                    id: 'photo-4',
+                    src: 'IMG_0701.jpg',
+                    caption: 'แกล้งลูบหัวตอนช้อปปิ้ง 🛍️',
+                    createdAt: 4
+                },
+                {
+                    id: 'photo-5',
+                    src: 'IMG_1490.jpg',
+                    caption: 'แอบมองจากข้างหลัง 👀💕',
+                    createdAt: 5
                 }
             ];
 
-            let galleryPhotos = [];
-            try {
-                const saved = localStorage.getItem(GALLERY_KEY);
-                galleryPhotos = saved ? JSON.parse(saved) : [...DEFAULT_PHOTOS];
-            } catch (err) {
-                galleryPhotos = [...DEFAULT_PHOTOS];
+            let galleryPhotos = [...DEFAULT_PHOTOS];
+
+            // Compress image to fit nicely in cloud storage & load fast on mobile
+            function compressImage(file, maxWidth = 600, quality = 0.65) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onerror = reject;
+                    reader.onload = (ev) => {
+                        const img = new Image();
+                        img.onerror = reject;
+                        img.onload = () => {
+                            const scale = Math.min(1, maxWidth / Math.max(img.width, img.height));
+                            const w = Math.max(1, Math.round(img.width * scale));
+                            const h = Math.max(1, Math.round(img.height * scale));
+                            const off = document.createElement('canvas');
+                            off.width = w;
+                            off.height = h;
+                            const octx = off.getContext('2d');
+                            octx.drawImage(img, 0, 0, w, h);
+                            resolve(off.toDataURL('image/jpeg', quality));
+                        };
+                        img.src = ev.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
             }
 
-            function saveGallery() {
+            async function savePhotoToCloud(photo) {
+                if (!db || !currentUser) return;
                 try {
-                    localStorage.setItem(GALLERY_KEY, JSON.stringify(galleryPhotos));
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'gallery_photos', String(photo.id));
+                    await setDoc(ref, photo);
                 } catch (err) {
-                    // Fallback if storage quota is full
-                    console.warn('Could not save gallery to localStorage:', err);
+                    console.warn('Cloud save failed:', err);
+                }
+            }
+
+            async function deletePhotoFromCloud(photoId) {
+                if (!db || !currentUser) return;
+                try {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'gallery_photos', String(photoId));
+                    await deleteDoc(ref);
+                } catch (err) {
+                    console.warn('Cloud delete failed:', err);
                 }
             }
 
@@ -907,8 +973,8 @@
                     delBtn.addEventListener('click', (e) => {
                         e.stopPropagation();
                         galleryPhotos = galleryPhotos.filter(p => p.id !== item.id);
-                        saveGallery();
                         renderGallery();
+                        deletePhotoFromCloud(item.id);
                     });
 
                     const img = document.createElement('img');
@@ -925,9 +991,11 @@
                     capInput.placeholder = 'เขียนคำบรรยาย...';
                     capInput.className = 'mt-2.5 w-full text-center text-xs sm:text-sm font-medium text-slate-700 bg-transparent border-b border-transparent focus:border-rose-300 focus:outline-none px-1';
                     capInput.addEventListener('click', (e) => e.stopPropagation());
+                    let capTimer = null;
                     capInput.addEventListener('input', (e) => {
                         item.caption = e.target.value;
-                        saveGallery();
+                        clearTimeout(capTimer);
+                        capTimer = setTimeout(() => savePhotoToCloud(item), 500);
                     });
 
                     card.addEventListener('click', () => {
@@ -943,46 +1011,89 @@
                 });
             }
 
-            photoUploadInput.addEventListener('change', (e) => {
+            photoUploadInput.addEventListener('change', async (e) => {
                 const files = Array.from(e.target.files || []);
                 if (!files.length) return;
-                // Remove placeholder samples on first real upload if desired, or keep appending
-                if (galleryPhotos.length === DEFAULT_PHOTOS.length && galleryPhotos.every(p => String(p.id).startsWith('sample-'))) {
-                    galleryPhotos = [];
-                }
-                let loaded = 0;
-                files.forEach((file) => {
-                    const reader = new FileReader();
-                    reader.onload = (ev) => {
-                        galleryPhotos.push({
+                setSyncStatus('bg-amber-400 animate-pulse', 'กำลังอัปโหลดรูป...');
+                for (const file of files) {
+                    try {
+                        const dataUrl = await compressImage(file, 600, 0.65);
+                        const newPhoto = {
                             id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-                            src: ev.target.result,
-                            caption: 'ความทรงจำดีๆ ❤️'
-                        });
-                        loaded++;
-                        if (loaded === files.length) {
-                            saveGallery();
-                            renderGallery();
-                            spawnTapEffect(width / 2, height / 2, 10);
-                        }
-                    };
-                    reader.readAsDataURL(file);
-                });
+                            src: dataUrl,
+                            caption: 'ความทรงจำดีๆ ❤️',
+                            createdAt: Date.now()
+                        };
+                        galleryPhotos.push(newPhoto);
+                        renderGallery();
+                        await savePhotoToCloud(newPhoto);
+                    } catch (err) {
+                        console.warn('Error processing image:', err);
+                    }
+                }
                 photoUploadInput.value = '';
+                spawnTapEffect(width / 2, height / 2, 10);
+                setSyncStatus(db && currentUser ? 'bg-emerald-400' : 'bg-slate-400', db && currentUser ? 'ซิงก์รูปแล้ว ✓' : 'โหมดออฟไลน์');
             });
+            // Manual refresh button for mobile
+            async function fetchLatestPhotos() {
+                if (!db || !currentUser) return;
+                setSyncStatus('bg-amber-400 animate-pulse', 'กำลังดึงรูป...');
+                try {
+                    const photosCol = collection(db, 'artifacts', appId, 'public', 'data', 'gallery_photos');
+                    const snap = await getDocs(photosCol);
+                    if (!snap.empty) {
+                        const loaded = [];
+                        snap.forEach((d) => loaded.push(d.data()));
+                        loaded.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                        galleryPhotos = loaded;
+                        renderGallery();
+                    }
+                    setSyncStatus('bg-emerald-400', `ซิงก์แล้ว (${galleryPhotos.length} รูป) ✓`);
+                } catch (err) {
+                    console.warn('Manual sync error:', err);
+                    setSyncStatus('bg-rose-400', 'ดึงรูปไม่สำเร็จ');
+                }
+            }
+            if (btnManualSync) {
+                btnManualSync.addEventListener('click', fetchLatestPhotos);
+            }
 
-            btnClearPhotos.addEventListener('click', () => {
-                galleryPhotos = [];
-                saveGallery();
-                renderGallery();
-            });
-
-            btnCloseLightbox.addEventListener('click', () => lightboxModal.classList.add('hidden-view'));
-            lightboxModal.addEventListener('click', (e) => {
-                if (e.target === lightboxModal) lightboxModal.classList.add('hidden-view');
-            });
-
-            renderGallery();
+            // Initialize Cloud Sync for photos & card message
+            if (firebaseConfig) {
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                    if (currentUser) {
+                        setSyncStatus('bg-emerald-400', 'ซิงก์ทุกเครื่อง ✓');
+                        const photosCol = collection(db, 'artifacts', appId, 'public', 'data', 'gallery_photos');
+                        onSnapshot(photosCol, (snap) => {
+                            if (snap.empty) return;
+                            const loaded = [];
+                            snap.forEach((d) => loaded.push(d.data()));
+                            loaded.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                            galleryPhotos = loaded;
+                            renderGallery();
+                            setSyncStatus('bg-emerald-400', `ซิงก์แล้ว (${loaded.length} รูป) ✓`);
+                        }, (err) => {
+                            console.warn('Snapshot error:', err);
+                            setSyncStatus('bg-rose-400', 'ซิงก์ไม่สำเร็จ');
+                        });
+                    }
+                } catch (err) {
+                    console.warn('Cloud init error:', err);
+                    setSyncStatus('bg-slate-400', 'โหมดออฟไลน์');
+                }
+            } else {
+                setSyncStatus('bg-slate-400', 'โหมดออฟไลน์');
+            }
 
             // ================= CHRISTMAS MUSIC BOX (Web Audio API) =================
             const btnMusicToggle = document.getElementById('btnMusicToggle');
